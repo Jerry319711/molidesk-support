@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>MoliDesk · Hilfe</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#090b10;color:#f4f6fb;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+body{margin:0;background:radial-gradient(ellipse 110% 530px at 60px 0,#1b2c4b88,transparent)}
+header,footer{display:flex;align-items:center;justify-content:space-between;max-width:1190px;margin:auto;padding:24px 5vw;gap:16px}
+header div{display:flex;align-items:center;gap:10px;letter-spacing:-.05em;font-size:23px;font-weight:650}
+svg{width:36px;height:36px;border:1px solid #465167;border-radius:10px}main{max-width:810px;padding:44px 24px 70px;margin:auto}
+h1{font-size:clamp(34px,5.2vw,68px);line-height:1.15;letter-spacing:-.045em;margin:10px 0 22px;text-wrap:balance}
+h2{letter-spacing:-.02em;margin:0 0 12px}p,footer{color:#b7c2d2}small{font-size:14px;color:#a3c3ff}
+input,textarea,button,select{font:inherit;color:inherit;border:1px solid #425066;border-radius:12px;background:#11151e;min-height:46px;padding:10px 14px}
+select{padding:6px 12px;max-width:44vw}select,button,summary{cursor:pointer}
+input,textarea{display:block;width:100%;margin:6px 0 14px}input[type=search]{padding:16px 20px;margin:30px 0;font-size:17px}
+button{background:#eef4ff;color:#0a1020;padding-inline:22px;font-weight:600}button:hover{background:#bcd6ff}
+details{border-top:1px solid #2c3342}summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:540;padding:20px 0;font-size:18px}
+summary::-webkit-details-marker{display:none}summary:after{content:'+';font:24px Arial;color:#adbcd4}details[open] summary:after{content:'−'}
+details[open] summary,summary:hover{color:#acceff}details p{margin:0 0 24px;line-height:1.9}section{margin:48px 0 0;padding:clamp(18px,4vw,38px);background:#10151f;border:1px solid #2b3441;border-radius:20px}
+label{display:block;margin-top:18px}#status{white-space:pre-wrap;overflow-wrap:anywhere}footer{border-top:1px solid #2c3342;font-size:13px}
+:focus-visible{outline:3px solid #86b6ff;outline-offset:3px}a{color:#d8e7ff}footer a{font-size:20px;min-width:44px;min-height:44px;text-align:center}
+@media(max-width:500px){main{padding:26px 5vw 40px}header div{font-size:19px;gap:6px}svg{width:29px;height:29px}select{font-size:14px}}
+</style></head>
+<body id="top"><header><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#101216"/><path d="M1 20 5.25 4 9.5 4 12.25 12.2 17 4 21.8 4 12.35 20 10.2 20 7.65 11.4 5.4 20ZM15 20 21.3 9.25 23 20Z" transform="translate(2.5 2.5) scale(.791667)" fill="white"/></svg> MoliDesk</div><select aria-label="Language"><option value="en">English</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="de" selected>Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option></select></header>
+<main><small>MoliDesk &nbsp; / &nbsp; Hilfe</small><h1>Wie können wir helfen?</h1><p>Lokale Suche in unseren Anleitungen. Deine Frage bleibt auf dem Gerät.</p>
+<input type="search" id="search" spellcheck="false" autocomplete="off" aria-label="Frage ohne Schlüssel oder persönliche Daten" placeholder="Frage ohne Schlüssel oder persönliche Daten" hidden>
+<div id="results"><details id="download"><summary>Download unterbrochen?</summary><p>Prüfe Platz für Gewichte, Cache und Entpacken. Prüfe Netzwerk und Quelle und behalte vorhandene Dateien.</p></details>
+<details id="load"><summary>Startfehler oder Speicher knapp</summary><p>Bei abgebrochenen Downloads prüfe das Laufwerk, beim Start den Speicher und bei langsamen Antworten die Auslastung von CPU und GPU. Prüfe laufende Antworten und API-Zugriffe. Stoppe ein ungenutztes Modell in der Engine-Verwaltung. Warte, bis die Belegung sinkt. Speichere deine Arbeit, bevor du andere Programme schließt.</p></details>
+<details id="memory"><summary>Speicher beim Start knapp?</summary><p>Prüfe freien RAM und VRAM. Stoppe ein ungenutztes Modell nur ohne laufende Anfragen oder API-Zugriffe. Probiere danach weniger Kontext oder eine kleinere Quantisierung.</p></details>
+<details id="slow"><summary>Antworten langsam?</summary><p>Teste die Frage in einem neuen Chat. Verkürze bei Bedarf den Kontext. Prüfe CPU und GPU und vergleiche Prefill und Ausgabe getrennt.</p></details>
+<details id="privacy"><summary>Gehen Chats in die Cloud?</summary><p>Lokale Chats verarbeitet dein PC. Katalog, Downloads und Updates benötigen Internet. Bei einer Cloud-API gehen Anfragen an den gewählten Anbieter.</p></details>
+<details id="gpu"><summary>Brauche ich eine Grafikkarte?</summary><p>Nein. MiniCPM5 2B lief mit KoboldCpp in einer Windows-VM mit 16 GB RAM und acht CPU-Threads ohne eigene GPU. Größere Modelle benötigen mehr Speicher.</p></details>
+<details id="update"><summary>Was passiert bei einem fehlerhaften Update?</summary><p>Startet das neue KoboldCpp nicht, versucht MoliDesk die vorherige Version wiederherzustellen. Du kannst auch unter Geräte und Dienste zurückwechseln.</p></details>
+<details id="cloud"><summary>Lässt sich jedes Cloud-Modell herunterladen?</summary><p>Du brauchst verfügbare Gewichte, passende Hardware und eine Nutzungserlaubnis. Reine API-Modelle laufen beim Anbieter und benötigen einen Schlüssel.</p></details>
+<details id="speed"><summary>AMD und llama.cpp. So liest du die Messwerte</summary><p>Prefill ist das Einlesen der Anfrage. Bei langen Berichten zählt es besonders. Für den laufenden Chat ist die Geschwindigkeit neuer Wörter oft spürbarer.</p></details>
+</div>
+<p role="status" id="empty" hidden>Keine sichere Antwort gefunden. Wähle ein Thema oder erstelle eine Zusammenfassung.</p>
+<section><h2>Problembeschreibung</h2><p>Persönlicher Support ist noch nicht verfügbar. Kopiere die Zusammenfassung für später. Es wird nichts gesendet.</p>
+<label>System und Hardware<input id="system" autocomplete="off" maxlength="160" spellcheck="false" placeholder="Windows · RAM · GPU"></label>
+<label>Schritte und Fehler<textarea id="issue" rows="4" maxlength="1800" spellcheck="false" autocomplete="off"></textarea></label>
+<label>Bisherige Versuche<textarea id="tried" rows="2" maxlength="1000" spellcheck="false" autocomplete="off"></textarea></label>
+<p>Keine Passwörter, Schlüssel oder privaten Dateien angeben.</p><button id="copy">Kopieren</button><p role="status" id="status" data-success="Kopiert"></p></section>
+</main><footer><span>© ORIENTGEM LTD · MoliDesk</span><a href="#top" aria-label="MoliDesk">↑</a></footer>
+<script>
+'use strict';
+const q=s=>document.querySelector(s),lang=q('select');
+lang.onchange=()=>{location.href=lang.value==='en'?'index.html':lang.value+'.html'};
+const normalize=s=>s.normalize('NFKC').toLowerCase().trim();
+const articles=Array.from(document.querySelectorAll('details'));
+const search=q('#search');search.hidden=false;
+search.oninput=()=>{
+ const text=normalize(search.value),parts=text.split(/\s+/).filter(Boolean);
+ const tags={memory:/oom\b|vram|内存不足|显存|記憶體|out of memory/,load:/加载|載入|crash|启动|start|load/,download:/下载|下載|download/,privacy:/隐私|隱私|上传|privacy|cloud|offline/,update:/升级|回退|update|rollback/,slow:/速度|慢|slow|prefill/};
+ let count=0;
+ for(const row of articles){
+  const found=!text||parts.every(word=>normalize(row.textContent).includes(word))||!!tags[row.id]?.test(text);
+  row.hidden=!found;row.open=!!text&&found;if(found)count++;
+ }
+ q('#empty').hidden=!!count;
+};
+const statusBox=q('#status');
+q('section').oninput=()=>statusBox.textContent='';
+q('#copy').onclick=async()=>{
+ const lines=Array.from(document.querySelectorAll('label')).map(el=>el.firstChild.textContent+' — '+el.lastElementChild.value.trim());
+ const text=['MoliDesk',...lines].join('\n');
+ try{await navigator.clipboard.writeText(text);statusBox.textContent=statusBox.dataset.success}
+ catch{statusBox.textContent=text}
+};
+</script></body></html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>MoliDesk · 說明中心</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#090b10;color:#f4f6fb;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+body{margin:0;background:radial-gradient(ellipse 110% 530px at 60px 0,#1b2c4b88,transparent)}
+header,footer{display:flex;align-items:center;justify-content:space-between;max-width:1190px;margin:auto;padding:24px 5vw;gap:16px}
+header div{display:flex;align-items:center;gap:10px;letter-spacing:-.05em;font-size:23px;font-weight:650}
+svg{width:36px;height:36px;border:1px solid #465167;border-radius:10px}main{max-width:810px;padding:44px 24px 70px;margin:auto}
+h1{font-size:clamp(34px,5.2vw,68px);line-height:1.15;letter-spacing:-.045em;margin:10px 0 22px;text-wrap:balance}
+h2{letter-spacing:-.02em;margin:0 0 12px}p,footer{color:#b7c2d2}small{font-size:14px;color:#a3c3ff}
+input,textarea,button,select{font:inherit;color:inherit;border:1px solid #425066;border-radius:12px;background:#11151e;min-height:46px;padding:10px 14px}
+select{padding:6px 12px;max-width:44vw}select,button,summary{cursor:pointer}
+input,textarea{display:block;width:100%;margin:6px 0 14px}input[type=search]{padding:16px 20px;margin:30px 0;font-size:17px}
+button{background:#eef4ff;color:#0a1020;padding-inline:22px;font-weight:600}button:hover{background:#bcd6ff}
+details{border-top:1px solid #2c3342}summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:540;padding:20px 0;font-size:18px}
+summary::-webkit-details-marker{display:none}summary:after{content:'+';font:24px Arial;color:#adbcd4}details[open] summary:after{content:'−'}
+details[open] summary,summary:hover{color:#acceff}details p{margin:0 0 24px;line-height:1.9}section{margin:48px 0 0;padding:clamp(18px,4vw,38px);background:#10151f;border:1px solid #2b3441;border-radius:20px}
+label{display:block;margin-top:18px}#status{white-space:pre-wrap;overflow-wrap:anywhere}footer{border-top:1px solid #2c3342;font-size:13px}
+:focus-visible{outline:3px solid #86b6ff;outline-offset:3px}a{color:#d8e7ff}footer a{font-size:20px;min-width:44px;min-height:44px;text-align:center}
+@media(max-width:500px){main{padding:26px 5vw 40px}header div{font-size:19px;gap:6px}svg{width:29px;height:29px}select{font-size:14px}}
+</style></head>
+<body id="top"><header><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#101216"/><path d="M1 20 5.25 4 9.5 4 12.25 12.2 17 4 21.8 4 12.35 20 10.2 20 7.65 11.4 5.4 20ZM15 20 21.3 9.25 23 20Z" transform="translate(2.5 2.5) scale(.791667)" fill="white"/></svg> MoliDesk</div><select aria-label="Language"><option value="en">English</option><option value="zh-CN">简体中文</option><option value="zh-TW" selected>繁體中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option></select></header>
+<main><small>MoliDesk &nbsp; / &nbsp; 說明中心</small><h1>需要什麼協助？</h1><p>搜尋站內解答，問題只在本機處理。</p>
+<input type="search" id="search" spellcheck="false" autocomplete="off" aria-label="請描述問題，勿填金鑰或個人資料" placeholder="請描述問題，勿填金鑰或個人資料" hidden>
+<div id="results"><details id="download"><summary>下載中斷？</summary><p>確認磁碟可容納權重、快取及解壓縮，再檢查網路及下載來源。保留已下載檔案後重試。</p></details>
+<details id="load"><summary>載入失敗或顯示記憶體不足</summary><p>下載中斷先看磁碟，啟動時出錯先查記憶體與 VRAM。若能回答但很慢，再看 CPU 和顯示卡負載。 確認沒有正在生成的工作，也沒有同事透過 API 使用，在引擎管理中停止閒置模型。等待佔用下降後重試。檔案仍在。關閉其他程式前先儲存工作。</p></details>
+<details id="memory"><summary>記憶體或顯示記憶體不足？</summary><p>先查看可用記憶體與專用顯示記憶體。確認沒有生成任務或 API 使用者後再停止閒置模型。等用量下降後重試，也可縮短上下文或改用較小的量化版本。</p></details>
+<details id="slow"><summary>回答很慢？</summary><p>在新對話測試相同問題。若回覆較快，先縮短上下文。檢查 CPU 和 GPU 負載，分開比較輸入處理及生成速度。</p></details>
+<details id="privacy"><summary>我的對話會送到雲端嗎？</summary><p>本機推論會在電腦上處理輸入。讀取目錄、下載檔案與檢查更新需要網路。選用雲端 API 時，請求會送至你指定的服務商。</p></details>
+<details id="gpu"><summary>沒有獨立顯示卡也能用嗎？</summary><p>可以。我們在 16 GB 記憶體、8 執行緒、無獨顯的 Windows 虛擬機上使用 KoboldCpp 和 MiniCPM5 2B 完成對話。更大的模型需要更多記憶體，速度依裝置而異。</p></details>
+<details id="update"><summary>升級失敗怎麼辦？</summary><p>升級 KoboldCpp 時會保留舊版。新版啟動失敗時會嘗試自動還原，也可在裝置與服務中手動切回。</p></details>
+<details id="cloud"><summary>所有雲端模型都可以下載嗎？</summary><p>只有開放權重、授權允許且硬體符合的模型能在本機執行。僅提供 API 的服務仍須使用自己的金鑰。</p></details>
+<details id="speed"><summary>AMD 的本機推理速度，怎麼查才有參考價值？</summary><p>預填速度表示模型讀入提示詞的速度，生成速度表示它輸出新文字的速度。總結長報告時讀入很重要，邊問邊答更容易感受到生成速度。兩個數字都可能使用 Token 每秒這個單位。</p></details>
+</div>
+<p role="status" id="empty" hidden>找不到可靠的解答。請試試常見問題或整理問題摘要。</p>
+<section><h2>問題摘要</h2><p>目前尚未開放人工聯絡。可先複製問題摘要，內容不會自動傳送。</p>
+<label>系統與硬體<input id="system" autocomplete="off" maxlength="160" spellcheck="false" placeholder="Windows · RAM · GPU"></label>
+<label>步驟與錯誤訊息<textarea id="issue" rows="4" maxlength="1800" spellcheck="false" autocomplete="off"></textarea></label>
+<label>已試過的操作<textarea id="tried" rows="2" maxlength="1000" spellcheck="false" autocomplete="off"></textarea></label>
+<p>請勿附上密碼、金鑰或私人檔案。</p><button id="copy">複製摘要</button><p role="status" id="status" data-success="已複製"></p></section>
+</main><footer><span>© ORIENTGEM LTD · MoliDesk</span><a href="#top" aria-label="MoliDesk">↑</a></footer>
+<script>
+'use strict';
+const q=s=>document.querySelector(s),lang=q('select');
+lang.onchange=()=>{location.href=lang.value==='en'?'index.html':lang.value+'.html'};
+const normalize=s=>s.normalize('NFKC').toLowerCase().trim();
+const articles=Array.from(document.querySelectorAll('details'));
+const search=q('#search');search.hidden=false;
+search.oninput=()=>{
+ const text=normalize(search.value),parts=text.split(/\s+/).filter(Boolean);
+ const tags={memory:/oom\b|vram|内存不足|显存|記憶體|out of memory/,load:/加载|載入|crash|启动|start|load/,download:/下载|下載|download/,privacy:/隐私|隱私|上传|privacy|cloud|offline/,update:/升级|回退|update|rollback/,slow:/速度|慢|slow|prefill/};
+ let count=0;
+ for(const row of articles){
+  const found=!text||parts.every(word=>normalize(row.textContent).includes(word))||!!tags[row.id]?.test(text);
+  row.hidden=!found;row.open=!!text&&found;if(found)count++;
+ }
+ q('#empty').hidden=!!count;
+};
+const statusBox=q('#status');
+q('section').oninput=()=>statusBox.textContent='';
+q('#copy').onclick=async()=>{
+ const lines=Array.from(document.querySelectorAll('label')).map(el=>el.firstChild.textContent+' — '+el.lastElementChild.value.trim());
+ const text=['MoliDesk',...lines].join('\n');
+ try{await navigator.clipboard.writeText(text);statusBox.textContent=statusBox.dataset.success}
+ catch{statusBox.textContent=text}
+};
+</script></body></html>
