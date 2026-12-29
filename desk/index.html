@@ -1,0 +1,445 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-O/PH+pgy7x17etP9pXCg0XafmcsQ8wDFLS80Hgaxgg0='; script-src 'sha256-KJBD0knzBXuNyJ7EuNiQI4M704BTwlcD807Xh1mA/Yg='; connect-src https://slashmoon-desk.pages.dev https://920e09b4.slashmoon-desk.pages.dev; form-action 'none'; base-uri 'none'"><title>MoliDesk · 客服中心</title><style>*{box-sizing:border-box}body{margin:0;background:#06080b;color:white;min-height:100dvh;display:grid;place-items:center;color-scheme:dark;font:16px/1.6 system-ui,sans-serif}article{width:min(680px,90vw);padding:28px 0 70vh}article section{padding:18px 0 28px;border-bottom:1px solid #ffffff2b}article a{color:#a9e3ff}main{text-align:center}main i{display:inline-block;width:9px;height:9px;background:#84d7fc;border-radius:50%;box-shadow:0 0 18px #71ccff}button,input,textarea,select{font:inherit}button{color:inherit;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border:0;background:transparent}button.primary{color:#10141c;background:#a9e3ff;border-radius:12px;padding:10px 20px}button:hover{filter:brightness(1.15)}button:disabled{opacity:.6;cursor:progress}svg{width:18px;height:18px}a{color:inherit}small{display:block;line-height:1.65;margin-top:6px}a,button,p{overflow-wrap:anywhere}p{color:#bcc6d9}h1{margin:.4em 0}button.floating-help{
+ position:fixed;right:clamp(14px,2vw,35px);bottom:max(24px,env(safe-area-inset-bottom));z-index:38;
+ width:48px;height:48px;border-radius:50%;background:#f1f3f6;color:#141619;
+ box-shadow:0 4px 24px #03060942,0 0 0 1px #0001;transition:background .2s,translate .2s
+}
+body:not(.secondary) .cues #motion{margin-right:clamp(0px,calc(68px - 3vw),58px)}
+button.floating-help:hover{background:#fff;translate:0 -3px}
+.touring .floating-help,body:has(dialog[open]) .floating-help{visibility:hidden}
+button.floating-help:focus-visible,#support :focus-visible{outline:2px solid #96c9ff;outline-offset:3px}
+#support{position:fixed;inset:auto 20px 20px auto;margin:0;box-sizing:border-box;width:min(412px,calc(100vw - 40px));max-width:none;max-height:calc(100dvh - 40px);padding:0;overflow:hidden;
+ background:linear-gradient(152deg,#21232a,#131418 43%,#111216);border:1px solid #ffffff26;border-radius:24px;color:#f8f9fc;text-align:left}
+#support[open]{display:flex;flex-direction:column}
+#support::backdrop{background:#03060c45;backdrop-filter:blur(2px)}
+#support .support-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 14px 23px;border-bottom:1px solid #ffffff16;font-size:15px}
+#support .ask-close{border-radius:50%;width:34px;height:34px;background:#ffffff0d}
+#support .ask-close svg,#help-form svg{width:17px;height:17px}
+.support-body{overflow-y:auto;overscroll-behavior:contain;padding:23px}
+#support h2{margin:0;line-height:1.3;font-size:24px;letter-spacing:-.025em;text-wrap:balance;outline:0}
+#support p{color:#c0c4ce;font-size:15px;line-height:1.75;margin:12px 0 18px}
+#support .ask-link{color:#acd0f5;font-weight:500;font-size:15px}
+#help-form{display:flex;gap:5px;align-items:center;background:#08090b;border:1px solid #ffffff25;border-radius:14px;padding:5px}
+#help-form:focus-within{border-color:#b3c9ee}
+#help-form input{background:transparent;border:none;width:100%;padding-left:9px;outline:none;color:white;font-size:15px;min-width:0}
+#help-form button.primary{min-height:36px;padding:0;width:36px;flex:none;height:36px;min-width:0;border-radius:11px;background:#f5f6f9;color:#07080a}
+.support-nav{display:grid;gap:8px;margin-top:20px}
+#support .ask-choice,#support .ask-contact{display:flex;justify-content:space-between;padding:12px 15px;color:#e8e9ec;border-radius:12px;font-size:14px;line-height:1.5;text-align:left;gap:8px;min-height:44px}
+#support .ask-choice{border:1px solid #ffffff1a;background:#ffffff05}
+#support #help-answer h2:focus,#support #help-form input:focus{outline:none}
+#support .ask-choice:after{content:"›";font-size:20px;line-height:1;color:#aaa}
+#support .ask-choice:hover,#support .ask-close:hover{background:#ffffff14}
+#support .ask-contact{justify-content:center;color:#bcc8d8}
+#support .ask-contact:hover{text-decoration:underline}
+#support textarea{width:100%;min-height:193px;background:#0d0e12;color:white;border-radius:12px;padding:13px;border:1px solid #ffffff24;font:inherit;font-size:15px;line-height:1.75;resize:vertical;box-sizing:border-box}
+#support .help-mode{display:flex;align-items:center;gap:9px;font-size:14px;margin-top:16px;cursor:pointer}
+#support .help-mode input{width:17px;height:17px;accent-color:#b4d7fa;margin:0}
+#support .help-mode+small{margin-bottom:15px;color:#b7bcc6}
+#support .ai-state{color:#a7cced}
+#support [hidden]{display:none!important}
+#support .support-spec{font-size:13px;margin:12px 0 16px;line-height:1.45;color:#ccd7eb}
+#support .support-spec summary{cursor:pointer;width:fit-content;padding:5px 0}
+#support .spec-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;color:#b9c1cf;font-size:12px;margin-top:10px}
+#support .spec-fields :is(select,input){width:100%;min-width:0;display:block;font:inherit;font-size:15px;background:#101217;color:#f6f7ff;border:1px solid #ffffff28;border-radius:9px;padding:8px;margin-top:4px;box-sizing:border-box}
+#support.talking .support-nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:5px;justify-content:space-between}
+#support.talking .support-nav button{font-size:13px;padding:9px;align-items:center}
+#support .user-line{width:fit-content;max-width:92%;margin:16px 0 14px auto;background:#303746;color:#f3f7ff;padding:10px 14px;border-radius:17px 17px 4px 17px;line-height:1.55;font-size:15px}
+#support .user-line:first-child{margin-top:0}
+#support.talking #help-answer{overflow-wrap:anywhere}
+#support.talking p{white-space:pre-line;color:#e0e3ec;margin:7px 0 14px}
+#support.talking .ask-link{font-size:13px}
+#support.talking #help-form{position:sticky;bottom:0;box-shadow:0 5px 12px #111216}
+#support.talking .ai-wait{color:#ccdbf4}
+#support.talking .ai-wait::before{content:'•';margin-right:7px}
+@media(prefers-reduced-motion:no-preference){#support.talking .ai-wait{animation:ai-thinking 1.5s infinite alternate ease-in-out}@keyframes ai-thinking{to{opacity:.55}}}
+#support .ask-link{display:flex;justify-content:flex-start;margin:8px 0}
+#support small{display:block;font-size:12px;line-height:1.65;color:#c1b4a7;margin-top:9px}
+@media(max-width:760px){
+ #support{inset:auto 8px 8px;width:calc(100vw - 16px);max-height:calc(100dvh - 26px)}
+ #support .support-body{padding:18px}
+ #help-form input,#support textarea{font-size:16px}
+ button.floating-help{width:43px;height:43px;right:12px;bottom:16px}
+ body:not(.secondary) .floating-help{bottom:18px}
+}
+
+#support .ticket-type,#support .ticket-send{box-sizing:border-box;width:100%;padding:12px 14px;border:1px solid #ffffff2b;border-radius:11px;font:inherit;background:#15171d;color:#fff;margin:0 0 12px;color-scheme:dark}
+#support .ticket-send{background:#ade2ff;color:#07101b;border:none;margin:0;cursor:pointer;font-weight:650}
+#support .ticket-send:hover{background:#cff1ff}
+#support .ticket-line{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px 14px;border-radius:10px;background:#ffffff0a}
+#support .ticket-error:empty{display:none}
+#support .ticket-error{color:#ffbc99}
+#support button:disabled{opacity:.6;cursor:wait}
+#support textarea{min-height:115px}
+#support .support-body{overscroll-behavior:contain}
+#support .support-nav .ask-choice{overflow-wrap:anywhere}
+#support .support-nav a{text-align:center}
+@media(prefers-reduced-motion:reduce){#support *{animation:none!important;transition:none!important}}
+ body #support{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 32px);margin:auto;inset:0}body #support::backdrop{background:radial-gradient(ellipse at 50% 28%,#122636,#06080b 77%)}#help-form button{border-radius:10px}.support-nav{display:grid;gap:7px;margin-top:16px}#support .ask-choice{border:1px solid #ffffff18;background:#ffffff08;border-radius:12px;padding:10px 14px;justify-content:start;text-align:left}#support .ask-choice:hover{background:#ffffff15}#support .ask-contact{padding:8px 0}.ask-close{flex-shrink:0}</style></head><body><main><p><i></i> MoliDesk　/　模力桌面</p><h1>客服中心</h1><p>获取使用帮助、提交故障和查询工单进度</p><button class="ask-open primary">打开客服</button></main><dialog id="support" aria-labelledby="support-title">
+ <div class="support-head"><b id="support-title">帮助与联系</b><button class="ask-close" aria-label="关闭"><svg aria-hidden="true" viewBox="0 0 24 24" class="i exit" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+ <div class="support-body">
+ <div id="help-answer" aria-live="polite"></div>
+ <form id="help-form"><input type="search" maxlength="350" autocomplete="off" required aria-label="描述问题，不要填写密钥或个人信息" placeholder="描述问题，不要填写密钥或个人信息"><button class="primary" aria-label="查找答案" title="查找答案"><svg aria-hidden="true" viewBox="0 0 24 24" class="i up" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor"><path d="M12 21V3M5 10l7-7 7 7"/></svg></button></form>
+ <div class="support-nav"></div>
+ </div></dialog><script type="application/json" id="help-labels">[["帮助与联系","有什么可以帮你？","查找站内解答，问题只在本机处理。","我的电脑能跑什么？","加载失败或显存不足","本地运行要钱吗？","人工联系","描述问题，不要填写密钥或个人信息","查找答案","没有找到可靠的答案。试试下面的问题，或整理一份问题摘要。","查看详细步骤","还是没解决","不要附上密码、密钥或私人文件。","问题摘要","复制摘要","已复制","返回常见问题","系统与硬件","出现问题的步骤和报错","已尝试的操作","不要附上密码、密钥或私人文件。","未发送","重新提问","联系支持","试用和安装","查看电脑推荐"],[{"id":"hardware","q":"我的电脑能跑什么？","answer":"输入电脑配置，查看适合的模型、引擎和安装空间。 独立显卡填实际型号，集成显卡或无独显填“无”，显存填 0。 在 Mac 上填 Apple 芯片和统一内存即可。","url":"./guide.html#hardware"},{"id":"load","q":"加载失败或显存不足","answer":"先看失败发生在哪一步。下载到一半停住，先查安装盘。点击启动就报错，核对内存和显存。已经开始回答但速度很慢，再看 CPU 和显卡负载。 在 MoliDesk 的引擎管理里找到不用的模型。确认它没有生成任务、同事也没有通过 API 调用，再点「停止模型」。等显存占用回落后重试。停止运行会保留模型文件。如果其他程序占用较高，请先保存工作再自行关闭。","url":"./guide.html#load"},{"id":"cost","q":"本地运行要钱吗？","answer":"使用允许免费运行的模型时，MoliDesk 不按 Token、对话次数或使用时长收费。上下文、速度和并发仍受设备限制。云端 API 由服务商单独计费。 Windows 版正在测试，尚未开放下载。你可以先看实机演示，或估算电脑能运行哪些模型。","url":"./guide.html#cost"},{"id":"trial","q":"试用和安装","answer":"Windows 版正在测试，尚未开放下载。你可以先看实机演示，或估算电脑能运行哪些模型。 安装包不含模型。例如 MiniCPM5 2B 的 Q4_K_M 文件约 1.56 GB，还需要给引擎和临时文件留空间。下载前请查看客户端的空间提示。Mac 和 Linux 目前仅提供网页配置估算。","url":"./guide.html#trial"},{"id":"privacy","q":"我的对话会发送到云端吗？","answer":"选用本地推理时，模型在电脑上处理输入。获取目录、下载文件和检查更新需要联网。选用云端 API 时，请求会发到你选择的服务商。","url":"./guide.html#privacy"},{"id":"gpu","q":"没有独立显卡也能用吗？","answer":"可以。我们在 16 GB 内存、8 线程、没有独立显卡的 Windows 虚拟机上，用 KoboldCpp 和 MiniCPM5 2B 完成了对话。更大的模型需要更多内存，速度也因设备而异。","url":"./guide.html#gpu"},{"id":"update","q":"引擎升级后打不开怎么办？","answer":"如果 KoboldCpp 升级后没有通过启动检查，MoliDesk 会尝试恢复上一个可用版本。也可以在「设备与服务」中手动切回。其他引擎请先查看各自的运行日志。","url":"./guide.html#update"},{"id":"cloud","q":"所有云端模型都能下载安装到本地吗？","answer":"有些模型只提供在线 API，不能下载。MoliDesk 可以安装有公开权重、许可允许且适配你电脑的模型。也能用你自己的密钥接入兼容的云端 API。","url":"./guide.html#cloud"},{"id":"uncensored","q":"「无审核」模型是什么意思？","answer":"Uncensored 是部分社区作者对修改版的标记。可导入兼容的本地文件，不保证模型回答所有问题。下载或商用前请核对来源和许可。","url":"./guide.html#uncensored"},{"id":"creative","q":"自己做图，也能做短片","answer":"描述一幅画面，先试一张小图。这张日出图用 Stable Diffusion 1.5 在本机生成。MoliDesk 可以帮你准备 ComfyUI 和模型。 给 MiniMax H3 Turbo 写一段分镜，先试做 1、3 或 5 秒的短视频。这里循环播放的是实测片段，建议使用 16 GB 显存的 NVIDIA 显卡和 64 GB 内存。","url":"./guide.html#creative"},{"id":"signature","q":"复制校验值","answer":"Windows 版正在测试，尚未开放下载。你可以先看实机演示，或估算电脑能运行哪些模型。","url":"./guide.html#signature"},{"id":"mac","q":"苹果电脑跑本地大模型，统一内存怎么算？","answer":"一台 24 GB 的 Apple 芯片 Mac 只有一份 24 GB 的统一内存。选型时填写芯片和内存两项即可，不要再加一遍显存。 保持浏览器和日常软件打开，连续问三次相同的问题。如果内存压力持续上升、切换应用明显变慢，就先缩短上下文，再比较更小的量化文件。这里展示的是 Metal 容量参考，目前没有 MoliDesk 的 macOS 安装包。","url":"./guide.html#mac"},{"id":"linux","q":"Linux 上用 AMD 显卡，ROCm 和 Vulkan 怎么选？","answer":"先确认显卡完整型号和 Linux 发行版，再核对驱动与推理引擎支持的后端。只知道「AMD、16 GB」无法判断 ROCm 能否工作。 固定模型文件、量化、上下文和提问，预热后再对比输入处理和生成速度。还要检查引擎日志是否真的把计算交给了显卡。MoliDesk 目前在 Windows 上测试，Linux 页面可用于部署前估算。","url":"./guide.html#linux"},{"id":"speed","q":"AMD 的本地推理速度，怎么查才有参考价值？","answer":"预填速度表示模型读入提示词的速度，生成速度表示它输出新文字的速度。总结长报告时读入很重要，边问边答更容易感受到生成速度。两个数字都可能使用 Token 每秒这个单位。","url":"./guide.html#speed"},{"id":"eight","q":"8 GB 显存能跑什么模型？","answer":"16 GB 内存搭配 8 GB 独显，可以从 Qwen3 8B Q4_K_M 开始试。只有 8 GB 内存、没有独显的办公机，建议先试 MiniCPM5 1B。","url":"./guide.html#eight"},{"id":"memory","q":"加载时内存或显存不足怎么办？","answer":"先看当前可用内存和专用显存。确认旧模型没有生成任务，也没有人调用它的 API，再到「引擎管理」停止闲置模型。等占用下降后重试，仍然不够可缩短上下文或换更小的量化版本。停止模型会保留下载文件。","url":"./guide.html#memory"},{"id":"download","q":"下载中断怎么办？","answer":"先检查安装盘能否同时放下模型文件、缓存和解压空间，再确认网络和下载源可用。保留已经下载的文件，恢复后重试。","url":"./guide.html#download"},{"id":"slow","q":"为什么回答很慢？","answer":"先在新对话里重复同一道题。短对话较快时先缩短上下文。再检查 CPU 和显卡负载，分别比较输入处理和生成速度。","url":"./guide.html#slow"},{"id":"human","q":"人工联系","answer":"","url":""}],"524fc569a27f9de5",["AI 答疑","每次提交当前问题、最近 4 轮问题与诊断标签、语言和你勾选的配置。请勿填写隐私信息。","正在查阅产品资料…","AI 回答 · 依据产品资料","模型暂不可用，已切换到站内知识库。","请先移除密钥、联系方式或私人路径。","相关资料","换个问题","AI 没有找到足够依据，试试下面的主题。","本机模型","附上电脑配置","可用内存","可用显存","磁盘可用","正在生成或分享 API","补充报错或继续追问","清空对话","可用容量不能超过总容量。","系统","未填写"]]</script><script>'use strict'
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),on=(e,n,f)=>e.addEventListener(n,f),root=document.documentElement
+const short=(e,keys,ms)=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)e.animate(keys,{duration:ms})}
+'use strict'
+;(()=>{
+async function supportRequest(url,init){
+ // Reuse the serialized payload (ticket key / message nonce) on ambiguous network failures.
+ for(let i=0;i<3;i++){
+  if(init.signal.aborted)throw init.signal.reason
+  try{
+   const req={...init}
+   if(AbortSignal.any)req.signal=AbortSignal.any([init.signal,AbortSignal.timeout(url.endsWith('/support')?13500:6500)])
+   const path=new URL(url,location.origin).pathname
+   const target=i===1&&path.startsWith('https://slashmoon-desk.pages.dev/api/')?'https://920e09b4.slashmoon-desk.pages.dev'+path:url
+   const response=await fetch(target,req)
+   if(response.status<500||i===2)return response
+  }catch(err){if(init.signal.aborted||i===2)throw err}
+  await new Promise(done=>setTimeout(done,500*(1+i)+Math.random()*350))
+ }
+}
+ const dialog=$('#support')
+ if(!dialog)return
+ const [l,docs,revision,ai]=JSON.parse($('#help-labels').textContent)
+ const form=$('#help-form'),input=form.querySelector('input')
+ const answer=$('#help-answer'),nav=$('.support-nav')
+ const loopback=false
+ const api='https://slashmoon-desk.pages.dev/api/support'
+ let abort
+ const doc=id=>docs.find(row=>row.id===id)
+ const normalize=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()
+ // Route common intents first. Otherwise compare the text with the local question titles.
+ const rules=[
+ ['human',/人工|联系|聯絡|客服|工单|退款|退費|发票|發票|human|contact|support|refund|billing|rechnung|erstatt|reembolso|rembourse|invoice|someone|personne|atendimento|contato|kontakt|返金|担当者|問い合わせ|환불|상담|문의/],
+ ['signature',/sha ?256|签名|簽章|簽名|signature|signatur|firma |assinatura|smartscreen|署名|서명/],
+ ['update',/升级|更新失敗|更新失败|回退|還原|回滚|update|upgrade|rollback|mise a jour|atualiza|actualiza|aktualis|アップデート|업데이트/],
+ ['memory',/内存不足|显存不足|顯示記憶體不足|显存不够|释放显存|清理显存|out of memory|oom\b|memoire insuffisante/],
+ ['download',/下载.{0,5}(失败|中断|卡|慢)|download (failed|stalled|interrupted)/],
+ ['slow',/回答慢|生成慢|很慢|slow replies|replies slow/],
+ ['load',/oom|out of memory|not enough|load fail|won t load|cannot load|crash|不足|不够|不夠|加载|載入|爆显存|清理|释放|釋放|闪退|啟動失敗|启动失败|memory full|speicher knapp|startet nicht|ne demarre|insuffisant|falta de memoria|no arranca|nao abre|メモリ不足|起動し|부족|실행 실패/],
+ ['privacy',/隐私|隱私|上传|上傳|离线|離線|断网|联网|privacy|private|offline|without (?:an? )?internet|sans internet|sin internet|sem internet|ohne internet|upload|privac|datos|daten|donnees|hors ligne|confidential|プライバシ|オフライン|개인|오프라인/],
+ ['cost',/价格|價格|多少钱|多少錢|费用|費用|付费|付費|免费|免費|收费|收費|订阅|訂閱|token|额度|額度|price|cost|cout|pay|free|quota|abonn|abos|pr[eix]+s|grat|kosten|preco|precio|tarif|bezahl|無料|料金|무료|요금/],
+ ['mac',/apple|macos|macbook|\bmac\b|苹果|蘋果|\bm[1-9]\b|統合メモリ|통합 메모리/],
+ ['speed',/prefill|速度|测速|跑分|benchmark|slow|schnell|langsam|vitesse|velocidad|velocidade|속도/],
+ ['linux',/linux|ubuntu|rocm|debian/],
+ ['eight',/(?:^|\s|[^0-9])8 ?g(b|o|ib)? ?(显存|顯示記憶體|vram|de vram)|vram ?8 ?g/],
+ ['gpu',/无独显|没有独显|没独显|沒有獨顯|集显|核显|cpu only|no gpu|without a gpu|sans carte|sin grafica|sem placa|ohne grafikkarte|内蔵|내장/],
+ ['uncensored',/uncensored|无审核|無審核|无限制|sin censura|sans censure|sem censura/],
+ ['creative',/生图|画图|繪圖|图片|圖片|视频|影片|剪辑|comfy|image|video|bilder|画像|영상/],
+ ['cloud',/云端|云模型|雲端|cloud|api only|nube|nuvem/],
+ ['hardware',/什么模型|什麼模型|能跑|跑得动|电脑配置|推荐|推薦|选型|配置推荐|内存|记忆体|顯示卡|显卡|显存|硬件|rtx|gpu|radeon|\brx ?\d|vram|\bram\b|how much memory|hardware|amd|cpu|my pc|mon pc|meu pc|mi pc|meinem pc|モデル選|내 pc/],
+ ['trial',/下载|下載|试用|試用|安装|安裝|怎么用|windows|download|install|trial|essai|tester|teste|prueba|instala|インストール|설치/]
+ ]
+ const features=s=>{const t=normalize(s).replace(/ /g,'');return new Set(Array.from(t.slice(1),(_,i)=>t.slice(i,i+2)))}
+ const index=docs.map(row=>[row,features(row.q)])
+ function find(q){
+   const text=normalize(q)
+   const exact=docs.find(d=>normalize(d.q)===text)
+   if(exact)return exact
+   for(const [id,rx] of rules)if(rx.test(text))return doc(id)
+   const f=features(q)
+   let best=.44,match
+   for(const [row,g] of index){
+    const same=[...f].filter(t=>g.has(t)).length
+    const score=2*same/(f.size+g.size)
+    if(same>=3&&score>best){best=score;match=row}
+   }
+   return match
+ }
+ function node(parent,tag,text,cls){
+   const n=document.createElement(tag);parent.append(n)
+   if(text)n.textContent=text
+   if(cls)n.className=cls
+   return n
+ }
+ function button(label,fn,cls){
+   const b=node(nav,'button',label,cls)
+   on(b,'click',fn);return b
+ }
+ function start(title){
+   answer.replaceChildren();nav.replaceChildren()
+   const h=node(answer,'h2',title);h.tabIndex=-1
+   form.hidden=true
+   if(dialog.open)h.focus({preventScroll:true})
+   $('.support-body').scrollTop=0
+   short(answer,[{opacity:.3,transform:'translateY(5px)'},{opacity:1,transform:'none'}],220)
+ }
+ const original=input.placeholder
+ let turns=[],profile={},useSpecs=false
+ function resetChat(){turns=[];profile={};useSpecs=false;input.placeholder=original;dialog.classList.remove('talking')}
+ function hardware(){
+   const panel=node(answer,'details','','support-spec')
+   const summary=node(panel,'summary',ai[10])
+   const group=node(panel,'div','','spec-fields')
+   const fields={}
+   const initial=Object.keys(profile).length?profile:{
+     os:$('#machine')?['win','mac','linux'][Array.from(all('[data-platform]')).findIndex(b=>b.getAttribute('aria-pressed')==='true')]:'other',
+     cpu:$('#cpu')?.value,ramTotal:$('#ram')?.value,gpu:$('#gpu')?.value,vramTotal:$('#vram')?.value
+   }
+   for(const [k,title] of Object.entries({os:ai[18],cpu:'CPU',ramTotal:'RAM · GiB',freeRam:ai[11]+' · GiB',gpu:'GPU',vramTotal:'VRAM · GiB',freeVram:ai[12]+' · GiB',diskFree:ai[13]+' · GiB'})){
+    const label=node(group,'label',title)
+    const el=fields[k]=node(label,k==='os'?'select':'input')
+    if(k==='os')for(const [v,t] of Object.entries({other:ai[19],win:'Windows',mac:'Apple Silicon',linux:'Linux'}))node(el,'option',t).value=v
+    else if(k==='cpu'||k==='gpu'){el.maxLength=72;el.pattern='[\\p{L}\\p{N} \\(\\)®™+.,_\\-]{1,72}'}
+    else {el.type='number';el.step='any';el.min=0;el.max=1048576}
+    el.value=initial[k]??''
+   }
+   function os(){for(const k of ['gpu','vramTotal','freeVram'])fields[k].parentElement.hidden=fields.os.value==='mac'}
+   on(fields.os,'change',os);os()
+   const check=(text,checked)=>{
+    const lab=node(panel,'label','','help-mode'),box=node(lab,'input')
+    box.type='checkbox';box.checked=checked;node(lab,'span',text);return box
+   }
+   const active=check(ai[14],!!profile.busy)
+   const include=check(ai[10],useSpecs);include.id='spec-include'
+   const state=()=>{summary.textContent=(include.checked?'✓ ':'')+ai[10]}
+   on(include,'change',state);state()
+   for(const el of Object.values(fields))on(el,'input',()=>{include.checked=true;state()})
+   on(active,'change',()=>{include.checked=true;state()})
+   return ()=>{
+    useSpecs=include.checked
+    if(!useSpecs){profile={};return {}}
+    const next={}
+    for(const [k,el] of Object.entries(fields)){
+     if(el.parentElement.hidden||!el.value.trim())continue
+     el.setCustomValidity('')
+     if(!el.checkValidity()){panel.open=true;el.reportValidity();return null}
+     next[k]=el.type==='number'?Number(el.value):el.value.trim()
+    }
+    for(const [a,b] of [['freeRam','ramTotal'],['freeVram','vramTotal']]){
+     if(next[a]>next[b]){panel.open=true;fields[a].setCustomValidity(ai[17]);fields[a].reportValidity();return null}
+    }
+    if(active.checked)next.busy=true
+    return profile=next
+   }
+ }
+ let readDevice
+ function transcript(){
+   answer.replaceChildren();nav.replaceChildren()
+   dialog.classList.add('talking')
+   for(const t of turns){
+    node(answer,'div',t.q,'user-line')
+    node(answer,'small',t.note,'ai-state')
+    node(answer,'p',t.text)
+   }
+ }
+ function conversation(question,out,sources){
+   const t={q:question,note:ai[3],text:out.answer}
+   if(out.diagnosis)Object.assign(t,{issue:out.diagnosis.issue,step:out.diagnosis.step})
+   if(t.issue==='solved'){turns=[];profile={};useSpecs=false}
+   if(useSpecs&&out.diagnosis)for(const k of ['freeRam','freeVram','diskFree']){
+    const v=out.diagnosis.facts?.[k]
+    if(typeof v==='number'&&k in profile)profile[k]=v
+   }
+   turns=[...turns.slice(-4),t]
+   transcript()
+   const a=node(answer,'a',ai[6]+' ↗','ask-link');a.href=sources[0].url;on(a,'click',()=>dialog.close())
+   readDevice=hardware()
+   form.hidden=false;input.placeholder=ai[15]
+   button(l[11],()=>contact(sources[0].q),'ask-choice')
+   button(ai[16],home,'ask-contact')
+   const body=$('.support-body')
+   body.scrollTop=body.scrollHeight
+   input.focus({preventScroll:true})
+ }
+ function askMode(){
+   if(!/^https?:$/.test(location.protocol))return
+   const label=node(answer,'label','','help-mode')
+   const toggle=node(label,'input');toggle.type='checkbox';toggle.id='help-ai';toggle.checked=enabled
+   node(label,'strong',ai[0]+(loopback?' · '+ai[9]:''))
+   const privacy=node(answer,'small',enabled?ai[1]:l[2])
+   readDevice=hardware()
+   const spec=answer.querySelector('.support-spec')
+   spec.hidden=!enabled
+   if(enabled)privacy.textContent=T[19]+' '+ai[1]
+   on(toggle,'change',()=>{enabled=toggle.checked;privacy.textContent=enabled?T[19]+' '+ai[1]:l[2];if(!enabled)resetChat();spec.hidden=!enabled})
+ }
+ let enabled=true
+ async function ask(question,hit){
+   lastQuestion=question
+   if(!enabled||hit?.id==='human'){respond(hit);return}
+   if(/(?:\b(?:sk-|mn-[lw]1\.|ghp_|github_pat_|bearer\s+)\S+|[\w.+-]+@[\w.-]+\.[a-z]{2,}|[a-z]:[\\/]|\/(?:users|home)\/|\b1[3-9]\d{9}\b|(?:password|token|api[_ -]?key|密码|密钥)\s*[=:：]\s*\S+)/i.test(question)){
+    start(ai[5]);button(l[22],home,'ask-contact');return
+   }
+   const device=readDevice?.()
+   if(device===null){input.value=question;return}
+   const prior=turns.slice(-4).map(({q,issue,step})=>({q,issue,step}))
+   abort?.abort()
+   const task=abort=new AbortController()
+   const timer=setTimeout(()=>task.abort(),33000)
+   transcript();node(answer,'div',question,'user-line');node(answer,'small',ai[2],'ai-wait')
+   form.hidden=true;$('.support-body').scrollTop=$('.support-body').scrollHeight;answer.setAttribute('aria-busy','true')
+   button(l[16],()=>{abort=null;task.abort();home()},'ask-contact')
+   try{
+    const res=await supportRequest(api,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error',signal:task.signal,body:JSON.stringify({lang:root.lang,question,version:revision,history:prior,device})})
+    if(res.status===422&&dialog.open&&abort===task){start(ai[5]);button(l[22],home,'ask-contact');return}
+    if(!res.ok)throw Error('support')
+    const out=await res.json()
+    if(abort!==task||!dialog.open)return
+    if(out.version!==revision)throw Error('revision')
+    if(out.kind==='human'){contact();return}
+    if(out.kind==='unknown'){respond(null,ai[8]);return}
+    const sources=out.ids.map(doc)
+    if(out.kind!=='ai'||!sources.length||sources.some(x=>!x)||typeof out.answer!=='string'||!out.answer)throw Error('offline')
+    conversation(question,out,sources)
+   }catch{if(abort===task&&dialog.open)respond(hit,ai[4])}
+   finally{clearTimeout(timer);if(!abort||abort===task)answer.removeAttribute('aria-busy')}
+ }
+ function topics(){
+   for(const id of ['hardware','load','cost','trial'])button(doc(id).q,()=>ask(doc(id).q,doc(id)),'ask-choice')
+   button(T[0],()=>contact(),'ask-choice');button(T[1],myTickets,'ask-contact')
+ }
+ function home(){
+   lastQuestion=''
+   resetChat()
+   input.value=''
+   start(l[1]);askMode();form.hidden=false;topics()
+ }
+ const phrases={
+ 'zh-CN':'提交工单|我的工单|使用查询码|使用帮助|故障反馈|功能建议|提交后将保存问题、分类和语言，供云端 AI 与客服跟进。本浏览器会记住查询码。请勿填写密码或私人信息。|确认提交|待处理|客服已回复|已解决|补充说明|查询码仅限本人使用，请保存。任何拿到它的人都能查看这张工单。|复制查询码|刷新进度|确认解决|未能提交或读取，请检查网络与查询码。|你|技术支持|使用服务端本地模型。|取回工单|重新打开',
+ 'zh-TW':'提交工單|我的工單|使用查詢碼|使用說明|故障回報|功能建議|僅儲存下方文字與語言供客服跟進。請勿填入密碼或個資。|確認提交|待處理|客服已回覆|已解決|補充說明|請保存查詢碼並保密，持有者可讀取此工單。|複製查詢碼|重新整理|確認解決|請檢查網路或查詢碼。|你|技術支援|使用伺服器端本機模型。|取回工單|重新開啟',
+ en:'Submit a ticket|My tickets|Use a recovery code|Help|Report a bug|Feature request|Only this text and your language are saved for support. Leave out secrets and personal details.|Submit|Open|Support replied|Resolved|Send follow-up|Keep the code private. Anyone with it can read this ticket.|Copy private code|Refresh|Mark resolved|Check the connection or recovery code and retry.|You|Support|Uses a model on our server.|Retrieve ticket|Reopen',
+ de:'Ticket erstellen|Meine Tickets|Zugriffscode|Hilfe|Fehler|Vorschlag|Gespeichert werden nur Text und Sprache. Keine privaten Daten eingeben.|Absenden|Offen|Beantwortet|Gelöst|Ergänzen|Zugriffscode geheim halten. Er ermöglicht das Lesen des Tickets.|Code kopieren|Aktualisieren|Als gelöst markieren|Verbindung und Code prüfen.|Du|Support|Modell auf unserem Server.|Ticket abrufen|Wieder öffnen',
+ fr:'Créer un ticket|Mes tickets|Code privé|Aide|Signaler un bug|Suggestion|Seuls le texte et la langue sont conservés. Aucune donnée privée.|Envoyer|Ouvert|Réponse reçue|Résolu|Compléter|Gardez le code secret. Il donne accès au ticket.|Copier le code|Actualiser|Marquer résolu|Vérifiez la connexion et le code.|Vous|Support|Modèle sur notre serveur.|Retrouver le ticket|Rouvrir',
+ es:'Crear ticket|Mis tickets|Código privado|Ayuda|Error|Sugerencia|Solo se guardan el texto y el idioma. No incluyas datos privados.|Enviar|Abierto|Respondido|Resuelto|Añadir detalles|Guarda el código en secreto. Permite leer el ticket.|Copiar código|Actualizar|Marcar resuelto|Revisa la conexión y el código.|Tú|Soporte|Modelo en nuestro servidor.|Recuperar ticket|Reabrir',
+ pt:'Criar chamado|Meus chamados|Código privado|Ajuda|Erro|Sugestão|Só guardamos o texto e o idioma. Não inclua dados privados.|Enviar|Aberto|Respondido|Resolvido|Complementar|Guarde o código em segredo. Ele permite ler o chamado.|Copiar código|Atualizar|Marcar resolvido|Verifique a conexão e o código.|Você|Suporte|Modelo no nosso servidor.|Recuperar chamado|Reabrir',
+ ja:'チケットを作成|マイチケット|照会コード|使い方|不具合|機能の要望|本文と言語のみ保存します。個人情報は入力しないでください。|送信|対応待ち|返信あり|解決済み|追記|コードで内容を閲覧できます。第三者に教えないでください。|コードをコピー|更新|解決にする|接続とコードをご確認ください。|あなた|サポート|当社サーバーのモデルを利用します。|チケットを取得|再開',
+ ko:'문의 등록|내 문의|조회 코드|이용 안내|오류 신고|기능 제안|내용과 언어만 저장합니다. 개인정보를 제외해 주세요.|제출|처리 중|답변 완료|해결됨|추가 문의|코드로 문의 내용을 볼 수 있습니다. 타인에게 공유하지 마세요.|코드 복사|새로 고침|해결 완료|연결과 코드를 확인하세요.|나|고객 지원|서버의 모델을 사용합니다.|문의 조회|다시 열기'
+ }
+ const T=(phrases[root.lang]||phrases.en).split('|');T[19]=({"zh-CN":"问题将发送到云端客服。工单查询码会保存在本浏览器，请勿在公用设备提交。","zh-TW":"問題將傳至雲端客服。請保管好工單查詢碼。","en":"Questions go to our cloud support service.","ko":"질문은 클라우드 지원 서비스로 전송됩니다.","ja":"質問はクラウドサポートへ送信されます。","es":"La consulta se envía al soporte en la nube.","de":"Die Frage wird an unseren Cloud-Support gesendet.","fr":"Question transmise au support en ligne.","pt":"A pergunta é enviada ao suporte na nuvem."})[root.lang]
+ const storeName='sm.tickets.1'
+ let saved=[],lastQuestion=''
+ try{saved=JSON.parse(localStorage.getItem(storeName)||'[]').filter(e=>/^[0-9a-f]{64}$/.test(e.key)&&Number.isInteger(e.id))}catch{}
+ function remember(key,id){
+  saved=[{key,id},...saved.filter(x=>x.key!==key)].slice(0,25)
+  try{localStorage.setItem(storeName,JSON.stringify(saved))}catch{}
+ }
+ function action(title,op,params,done,style='ask-choice'){
+  const feedback=node(answer,'small','','ticket-error')
+  feedback.setAttribute('role','alert')
+  const b=button(title,async()=>{
+   if(b.disabled)return
+   const body=params()
+   if(!body)return
+   b.disabled=true
+   feedback.textContent=''
+   try{
+    const r=await supportRequest('https://slashmoon-desk.pages.dev/api/tickets/'+op,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(26000),body:JSON.stringify(body)})
+    if(!r.ok)throw r.status
+    const data=await r.json()
+    if(!Number.isInteger(data.id))throw Error()
+    remember(body.key,data.id)
+    if(dialog.open&&b.isConnected)done(data,body.key)
+   }catch(e){feedback.textContent=e===422?ai[5]:T[16];feedback.scrollIntoView({block:'nearest'})}
+   finally{b.disabled=false}
+  },style)
+  return b
+ }
+ function editor(label,initial=''){
+  const text=node(answer,'textarea')
+  text.value=initial;text.spellcheck=false;text.maxLength=1800;text.required=true
+  text.placeholder=label;text.setAttribute('aria-label',label)
+  return text
+ }
+ function contact(topic){
+  const summary=turns.length?turns.slice(-3).map(t=>t.q).join('\n'):lastQuestion||topic||''
+  resetChat();start(T[0])
+  const type=node(answer,'select','','ticket-type')
+  type.setAttribute('aria-label',T[0])
+  ;['help','bug','request'].forEach((v,i)=>node(type,'option',T[i+3]).value=v)
+  const text=editor(l[18],summary)
+  node(answer,'small',T[6])
+  const key=Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('')
+  action(T[7],'create',()=>text.reportValidity()&&{key,lang:root.lang,text:text.value,category:type.value,consent:true},showTicket,'ticket-send')
+  button(T[1],myTickets,'ask-choice')
+  if(dialog.dataset.contact){
+   const a=node(nav,'a',l[23]+' ↗','ask-contact')
+   a.href=dialog.dataset.contact;a.target='_blank';a.rel='noopener noreferrer'
+  }
+  button(l[16],home,'ask-contact')
+ }
+ function myTickets(){
+  resetChat();start(T[1])
+  const code=node(answer,'input','','ticket-type')
+  code.type='password';code.placeholder=T[2];code.autocomplete='off';code.maxLength=64;code.required=true;code.pattern='[0-9a-f]{64}'
+  code.setAttribute('aria-label',T[2])
+  action(T[20],'get',()=>code.reportValidity()&&{key:code.value},showTicket)
+  for(const {id,key} of saved)action('SM-'+id,'get',()=>({key}),showTicket)
+  button(l[16],home,'ask-contact')
+ }
+ function showTicket(row,key){
+  resetChat()
+  start('SM-'+row.id+'  ·  '+({open:T[8],waiting:T[9],resolved:T[10]})[row.state])
+  for(const m of row.messages){
+   node(answer,'small',(m.side==='support'?T[18]:m.side==='ai'?ai[3]:m.side==='faq'?T[18]+' · FAQ':T[17])+' · '+new Date(m.at).toLocaleString(root.lang),'ai-state')
+   node(answer,'p',m.body,'ticket-line')
+  }
+  const text=editor(T[11])
+  if(row.state==='open'&&row.messages.at(-1)?.side==='customer'){
+   const notice=node(answer,'small',ai[2],'ai-wait')
+   let tries=0
+   const refresh=async()=>{
+    if(!dialog.open||!text.isConnected||text.value||++tries>22){notice.remove();return}
+    try{
+     const r=await supportRequest('https://slashmoon-desk.pages.dev/api/tickets/get',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key}),credentials:'omit',redirect:'error',signal:AbortSignal.timeout(5000)})
+     if(!r.ok){notice.textContent=T[16];return}
+     const updated=await r.json()
+     if(updated.messages.length>row.messages.length&&text.isConnected&&!text.value&&dialog.open){showTicket(updated,key);return}
+    }catch{}
+    setTimeout(refresh,1700)
+   }
+   setTimeout(refresh,1200)
+  }
+  const nonce=crypto.randomUUID()
+  action(row.state==='resolved'?T[21]:T[11],'reply',()=>text.reportValidity()&&{key,text:text.value,nonce},showTicket,'ticket-send')
+  node(answer,'small',T[12])
+  const copy=button(T[13],async()=>{
+   try{await navigator.clipboard.writeText(key);copy.textContent=l[15]}
+   catch{const c=node(answer,'input','','ticket-type');c.value=key;c.readOnly=true;c.select()}
+  },'ask-choice')
+  action(T[14],'get',()=>({key}),showTicket)
+  if(row.state!=='resolved')action(T[15],'resolve',()=>({key}),showTicket)
+  button(T[1],myTickets,'ask-contact')
+  button(l[16],home,'ask-contact')
+ }
+
+ function respond(row,note,sources=[]){
+   resetChat()
+   if(row?.id==='human'){contact();return}
+   if(!row){start(note||l[9]);askMode();form.hidden=false;topics();return}
+   start(row.q);if(note)node(answer,'small',note,'ai-state');node(answer,'p',row.answer)
+   const a=node(answer,'a',('浏览使用帮助')+' ↗','ask-link')
+   a.href=row.url
+   on(a,'click',()=>dialog.close())
+   for(const other of sources.slice(1)){
+    if(other.url===row.url)continue
+    const link=node(answer,'a',other.q+' ↗','ask-link')
+    link.href=other.url;on(link,'click',()=>dialog.close())
+   }
+   button(l[11],()=>contact(row.q),'ask-choice')
+   button(l[22],home,'ask-contact')
+ }
+ on(form,'submit',e=>{
+  e.preventDefault()
+  if(input.value.trim()&&!form.hidden){const q=input.value.trim();input.value='';ask(q,find(q))}
+ })
+ function openHelp(){
+   if(dialog.open)return
+   home();dialog.showModal()
+   if(innerWidth>760)input.focus()
+ }
+ all('.ask-open').forEach(b=>on(b,'click',openHelp))
+ function deepLink(){if(location.hash==='#help')openHelp()}
+ on(window,'hashchange',deepLink);deepLink()
+ on($('.ask-close'),'click',()=>dialog.close())
+ on(dialog,'close',()=>{lastQuestion='';resetChat();readDevice=null;abort?.abort();abort=null;if(location.hash==='#help')history.replaceState(null,'',location.pathname+location.search);answer.replaceChildren();nav.replaceChildren();input.value=''})
+ on(dialog,'click',e=>{
+  if(e.target!==dialog)return
+  const r=dialog.getBoundingClientRect()
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()
+ })
+})()
+
+$('.ask-open').click()
+</script></body></html>
