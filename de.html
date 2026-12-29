@@ -21,7 +21,8 @@ summary::-webkit-details-marker{display:none}summary:after{content:'+';font:24px
 details[open] summary,summary:hover{color:#acceff}details p{margin:0 0 24px;line-height:1.9}section{margin:48px 0 0;padding:clamp(18px,4vw,38px);background:#10151f;border:1px solid #2b3441;border-radius:20px}
 label{display:block;margin-top:18px}#status{white-space:pre-wrap;overflow-wrap:anywhere}footer{border-top:1px solid #2c3342;font-size:13px}
 :focus-visible{outline:3px solid #86b6ff;outline-offset:3px}a{color:#d8e7ff}footer a{font-size:20px;min-width:44px;min-height:44px;text-align:center}
-@media(max-width:500px){main{padding:26px 5vw 40px}header div{font-size:19px;gap:6px}svg{width:29px;height:29px}select{font-size:14px}}
+footer{flex-wrap:wrap;padding-bottom:44px}footer strong{font-size:clamp(25px,3.3vw,40px);letter-spacing:-.045em;color:#e9eff6}footer .pay{margin-left:auto;text-align:right}footer ul{display:flex;gap:8px 18px;list-style:none;flex-wrap:wrap;padding:0;margin:6px 0 0;color:#f1f4f6;font-weight:600}footer small{font-size:13px;color:#adb5c2}
+@media(max-width:500px){footer .pay{order:3;width:100%;margin-left:0;text-align:left}footer ul{max-width:238px}main{padding:26px 5vw 40px}header div{font-size:19px;gap:6px}svg{width:29px;height:29px}select{font-size:14px}}
 </style></head>
 <body id="top"><header><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#101216"/><path d="M1 20 5.25 4 9.5 4 12.25 12.2 17 4 21.8 4 12.35 20 10.2 20 7.65 11.4 5.4 20ZM15 20 21.3 9.25 23 20Z" transform="translate(2.5 2.5) scale(.791667)" fill="white"/></svg> MoliDesk</div><select aria-label="Language"><option value="en">English</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="de" selected>Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option></select></header>
 <main><small>MoliDesk &nbsp; / &nbsp; Hilfe</small><h1>Wie können wir helfen?</h1><p>Lokale Suche in unseren Anleitungen. Deine Frage bleibt auf dem Gerät.</p>
@@ -42,7 +43,7 @@ label{display:block;margin-top:18px}#status{white-space:pre-wrap;overflow-wrap:a
 <label>Schritte und Fehler<textarea id="issue" rows="4" maxlength="1800" spellcheck="false" autocomplete="off"></textarea></label>
 <label>Bisherige Versuche<textarea id="tried" rows="2" maxlength="1000" spellcheck="false" autocomplete="off"></textarea></label>
 <p>Keine Passwörter, Schlüssel oder privaten Dateien angeben.</p><button id="copy">Kopieren</button><p role="status" id="status" data-success="Kopiert"></p></section>
-</main><footer><span>© ORIENTGEM LTD · MoliDesk</span><a href="#top" aria-label="MoliDesk">↑</a></footer>
+</main><footer><strong>SLASHMOON</strong><div class="pay"><small>Stripe · Geplante Zahlungsarten</small><ul><li>Apple Pay</li><li>VISA</li><li>Mastercard</li><li>WeChat Pay</li><li>Alipay</li></ul></div><a href="#top" aria-label="MoliDesk">↑</a></footer>
 <script>
 'use strict';
 const q=s=>document.querySelector(s),lang=q('select');
