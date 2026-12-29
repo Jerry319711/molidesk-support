@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="noindex,follow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MoliDesk · Local AI</title><script>try {
+ let preferred;try{preferred=localStorage.getItem("mn-language")}catch{}
+ let to=['en','zh-CN','zh-TW','ja','ko','de','es','fr','pt'].includes(preferred)?preferred:null
+ for(const name of navigator.languages||[navigator.language]){
+   if(to)break
+   const l=name.toLowerCase()
+   if(l.startsWith('zh'))to=/tw|hk|mo|hant/.test(l)?'zh-TW':'zh-CN'
+   else if(/^(ja|ko|en|de|es|fr|pt)\b/.test(l))to=l.slice(0,2)
+ }
+ location.replace((to||'en')+'.html'+location.search+location.hash)
+}catch{}
+</script><link rel="canonical" href="https://www.slashmoon.com/"><link rel="alternate" hreflang="zh-CN" href="https://www.slashmoon.com/zh-CN.html"><link rel="alternate" hreflang="zh-TW" href="https://www.slashmoon.com/zh-TW.html"><link rel="alternate" hreflang="en" href="https://www.slashmoon.com/en.html"><link rel="alternate" hreflang="ja" href="https://www.slashmoon.com/ja.html"><link rel="alternate" hreflang="ko" href="https://www.slashmoon.com/ko.html"><link rel="alternate" hreflang="de" href="https://www.slashmoon.com/de.html"><link rel="alternate" hreflang="es" href="https://www.slashmoon.com/es.html"><link rel="alternate" hreflang="fr" href="https://www.slashmoon.com/fr.html"><link rel="alternate" hreflang="pt" href="https://www.slashmoon.com/pt.html"><link rel="alternate" hreflang="x-default" href="https://www.slashmoon.com/en.html"><meta name="description" content="MoliDesk · Run AI models locally on your PC. Choose a language."><link rel="icon" href="media/brand.svg"><style>body{color:#fafafa;background:#08090b;font:18px system-ui;text-align:center;padding:12vh 8vw}nav{display:flex;flex-wrap:wrap;gap:1em;justify-content:center}a{color:inherit;padding:.6em}</style></head><body><h1>MoliDesk</h1><nav><a lang="zh-CN" href="zh-CN.html">简体中文</a><a lang="zh-TW" href="zh-TW.html">繁體中文</a><a lang="en" href="en.html">English</a><a lang="ja" href="ja.html">日本語</a><a lang="ko" href="ko.html">한국어</a><a lang="de" href="de.html">Deutsch</a><a lang="es" href="es.html">Español</a><a lang="fr" href="fr.html">Français</a><a lang="pt" href="pt.html">Português</a></nav><p><a href="https://support.slashmoon.com/">Support</a></p></body></html>
